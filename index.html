@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TutorFinder | Become a Verified Tutor in South Africa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                        },
+                        accent: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #713f12 0%, #a16207 40%, #ca8a04 100%);
+        }
+        .pattern-overlay {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .step-connector {
+            position: absolute;
+            top: 2rem;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #e5e7eb;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        .step-active .step-number {
+            background: #eab308;
+            color: white;
+            border-color: #eab308;
+        }
+        .form-step {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        .form-step.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .city-card {
+            transition: all 0.3s ease;
+        }
+        .city-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px -5px rgba(234, 179, 8, 0.2);
+        }
+        .promo-badge {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .checkbox-custom:checked + div {
+            background-color: #fef9c3;
+            border-color: #eab308;
+        }
+        .checkbox-custom:checked + div .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white">
+                        <i class="fas fa-graduation-cap text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-2xl text-brand-800 tracking-tight block leading-none">TutorFinder</span>
+                        <span class="text-xs text-brand-600 font-medium tracking-wider">VERIFIED TUTORS</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#why-join" class="text-gray-600 hover:text-brand-700 font-medium transition">Why Join</a>
+                    <a href="#cities" class="text-gray-600 hover:text-brand-700 font-medium transition">Cities</a>
+                    <a href="#verification" class="text-gray-600 hover:text-brand-700 font-medium transition">Verification</a>
+                    <a href="#register" class="bg-brand-500 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-brand-600 transition shadow-lg hover:shadow-brand-500/30">
+                        Register Now
+                    </a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-gray-600 hover:text-brand-700">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#why-join" class="block px-3 py-3 text-gray-600 hover:text-brand-700 hover:bg-brand-50 rounded-lg">Why Join</a>
+                <a href="#cities" class="block px-3 py-3 text-gray-600 hover:text-brand-700 hover:bg-brand-50 rounded-lg">Cities</a>
+                <a href="#verification" class="block px-3 py-3 text-gray-600 hover:text-brand-700 hover:bg-brand-50 rounded-lg">Verification</a>
+                <a href="#register" class="block px-3 py-3 text-brand-800 font-bold bg-brand-50 rounded-lg">Register Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-32 pb-20 lg:pt-44 lg:pb-32 relative overflow-hidden">
+        <div class="absolute inset-0 pattern-overlay"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-brand-400/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6">
+                        <span class="w-2 h-2 bg-brand-300 rounded-full animate-pulse"></span>
+                        <span class="text-brand-100 text-sm font-medium">Now Recruiting Tutors Across South Africa</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight">
+                        Become a <span class="text-brand-200">Verified Tutor</span> Today
+                    </h1>
+                    <p class="text-lg md:text-xl text-brand-100 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Join South Africa's fastest-growing tutoring platform. We're building direct partnerships with schools to connect you with learners who need your expertise.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-10">
+                        <a href="#register" class="bg-white text-brand-900 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:bg-brand-50 transition transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <span>Register as Tutor</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#how-it-works" class="bg-transparent border-2 border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition flex items-center justify-center">
+                            Learn More
+                        </a>
+                    </div>
+
+                    <div class="flex items-center justify-center lg:justify-start gap-6 text-brand-100 text-sm">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-brand-300"></i>
+                            <span>ECD to Tertiary</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-brand-300"></i>
+                            <span>All Subjects</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-brand-300"></i>
+                            <span>Flexible Hours</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative hidden lg:block">
+                    <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20 shadow-2xl">
+                        <div class="promo-badge bg-brand-400 text-brand-900 px-6 py-3 rounded-2xl font-bold text-center mb-6 shadow-lg">
+                            <i class="fas fa-tag mr-2"></i> LAUNCH SPECIAL: R89 for 3 Months
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4 bg-white/10 rounded-xl p-4">
+                                <div class="w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center text-white">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div class="text-white">
+                                    <div class="font-semibold">Create Your Profile</div>
+                                    <div class="text-sm text-brand-200">Showcase your qualifications</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 bg-white/10 rounded-xl p-4">
+                                <div class="w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center text-white">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="text-white">
+                                    <div class="font-semibold">Get Verified</div>
+                                    <div class="text-sm text-brand-200">Build trust with parents</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 bg-white/10 rounded-xl p-4">
+                                <div class="w-12 h-12 bg-brand-500 rounded-full flex items-center justify-center text-white">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <div class="text-white">
+                                    <div class="font-semibold">Start Teaching</div>
+                                    <div class="text-sm text-brand-200">Connect with students</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-3xl font-bold text-brand-700">Next Step</div>
+                    <div class="text-gray-500 text-sm mt-1">Building Our Tutor Base</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-brand-700">Phase 1</div>
+                    <div class="text-gray-500 text-sm mt-1">Major Cities Rollout</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-brand-700">Growing</div>
+                    <div class="text-gray-500 text-sm mt-1">Student Demand Rising</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-brand-700">4.1/5</div>
+                    <div class="text-gray-500 text-sm mt-1">Average Rating</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Join Section -->
+    <section id="why-join" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-600 font-semibold tracking-wide uppercase text-sm">Benefits</span>
+                <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-gray-900">Why Tutors Choose TutorFinder</h2>
+                <p class="mt-4 text-xl text-gray-500 max-w-2xl mx-auto">We're not just a directory — we're a platform that actively brings students to you.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">School Partnerships</h3>
+                    <p class="text-gray-600 leading-relaxed">Direct relationships with schools mean verified referrals and consistent student leads.</p>
+                </div>
+
+                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-yellow-100 rounded-xl flex items-center justify-center text-yellow-600 text-2xl mb-6">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Verified Badge</h3>
+                    <p class="text-gray-600 leading-relaxed">Our verification process gives parents confidence, making you their first choice.</p>
+                </div>
+
+                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 text-2xl mb-6">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">All Levels Welcome</h3>
+                    <p class="text-gray-600 leading-relaxed">From ECD and primary to secondary and tertiary — we cover every educational stage.</p>
+                </div>
+
+                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 text-2xl mb-6">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Flexible Scheduling</h3>
+                    <p class="text-gray-600 leading-relaxed">Set your own hours. Choose between online, in-person, or hybrid tutoring sessions.</p>
+                </div>
+
+                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 card-hover">
+                    <div class="w-14 h-14 bg-lime-100 rounded-xl flex items-center justify-center text-lime-600 text-2xl mb-6">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Growth Tools</h3>
+                    <p class="text-gray-600 leading-relaxed">Access to teaching resources, progress tracking tools, and marketing support.</p>
+                </div>
+
+                <div class="p-8 bg-gray-50 rounded-2xl border border-gray-100 card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">PROMO</div>
+                    <div class="w-14 h-14 bg-brand-100 rounded-xl flex items-center justify-center text-brand-600 text-2xl mb-6">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">R89 for 3 Months</h3>
+                    <p class="text-gray-600 leading-relaxed">Limited time launch offer. Register today and get 3 months of premium visibility.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Cities Section -->
+    <section id="cities" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-600 font-semibold tracking-wide uppercase text-sm">Phase 1 Rollout</span>
+                <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-gray-900">Major Cities We're Targeting</h2>
+                <p class="mt-4 text-xl text-gray-500 max-w-2xl mx-auto">Our initial focus is on South Africa's key metropolitan areas with the highest demand for quality tutoring.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="city-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100">
+                    <div class="h-40 bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center">
+                        <i class="fas fa-city text-6xl text-white/30"></i>
+                        <span class="absolute text-white font-bold text-2xl">Johannesburg</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-semibold text-gray-500">Gauteng</span>
+                            <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded-full">High Demand</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">South Africa's economic hub with diverse tutoring needs across all levels.</p>
+                    </div>
+                </div>
+
+                <div class="city-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100">
+                    <div class="h-40 bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+                        <i class="fas fa-city text-6xl text-white/30"></i>
+                        <span class="absolute text-white font-bold text-2xl">Pretoria</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-semibold text-gray-500">Gauteng</span>
+                            <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded-full">High Demand</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Government and academic center with strong demand for tertiary tutoring.</p>
+                    </div>
+                </div>
+
+                <div class="city-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100">
+                    <div class="h-40 bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center">
+                        <i class="fas fa-city text-6xl text-white/30"></i>
+                        <span class="absolute text-white font-bold text-2xl">Cape Town</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-semibold text-gray-500">Western Cape</span>
+                            <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-full">Growing</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Expanding market with international schools and university students.</p>
+                    </div>
+                </div>
+
+                <div class="city-card bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100">
+                    <div class="h-40 bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center">
+                        <i class="fas fa-city text-6xl text-white/30"></i>
+                        <span class="absolute text-white font-bold text-2xl">Durban</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-semibold text-gray-500">KwaZulu-Natal</span>
+                            <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-full">Growing</span>
+                        </div>
+                        <p class="text-gray-600 text-sm">Coastal hub with growing demand for math, science, and language tutors.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <p class="text-gray-500 mb-4">Not in these cities? We're expanding soon.</p>
+                <a href="#register" class="inline-flex items-center gap-2 text-brand-600 font-semibold hover:text-brand-700">
+                    Register your interest <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification Process -->
+    <section id="verification" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-600 font-semibold tracking-wide uppercase text-sm">Trust & Safety</span>
+                <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-gray-900">Our Verification Process</h2>
+                <p class="mt-4 text-xl text-gray-500 max-w-2xl mx-auto">We verify every tutor to ensure parents and students receive quality, safe education.</p>
+            </div>
+
+            <div class="relative">
+                <div class="hidden md:block step-connector max-w-4xl mx-auto"></div>
+                <div class="grid md:grid-cols-4 gap-8 relative z-10">
+                    <div class="text-center step-active">
+                        <div class="step-number w-16 h-16 mx-auto bg-white border-4 border-gray-200 rounded-full flex items-center justify-center text-2xl font-bold text-gray-400 transition-all duration-300 mb-4">
+                            1
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-900 mb-2">Application</h3>
+                        <p class="text-gray-500 text-sm">Complete the registration form with your qualifications and teaching experience.</p>
+                    </div>
+                    <div class="text-center step-active">
+                        <div class="step-number w-16 h-16 mx-auto bg-white border-4 border-gray-200 rounded-full flex items-center justify-center text-2xl font-bold text-gray-400 transition-all duration-300 mb-4">
+                            2
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-900 mb-2">Document Check</h3>
+                        <p class="text-gray-500 text-sm">Submit ID, qualifications, and any teaching certificates for review.</p>
+                    </div>
+                    <div class="text-center step-active">
+                        <div class="step-number w-16 h-16 mx-auto bg-white border-4 border-gray-200 rounded-full flex items-center justify-center text-2xl font-bold text-gray-400 transition-all duration-300 mb-4">
+                            3
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-900 mb-2">Background Check</h3>
+                        <p class="text-gray-500 text-sm">We conduct a criminal record check to ensure student safety.</p>
+                    </div>
+                    <div class="text-center step-active">
+                        <div class="step-number w-16 h-16 mx-auto bg-white border-4 border-gray-200 rounded-full flex items-center justify-center text-2xl font-bold text-gray-400 transition-all duration-300 mb-4">
+                            4
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-900 mb-2">Go Live</h3>
+                        <p class="text-gray-500 text-sm">Receive your verified badge and start accepting student requests.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 bg-brand-50 rounded-2xl p-8 border border-brand-100">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-20 h-20 bg-brand-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-shield-alt text-3xl text-brand-600"></i>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <h3 class="text-xl font-bold text-brand-900 mb-2">Why Verification Matters</h3>
+                        <p class="text-brand-700">Verified tutors get 3x more bookings. Parents specifically filter for verified tutors, and schools in our partnership program only work with verified educators. Your R89 registration includes the full verification process.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section id="register" class="py-20 bg-gray-900 relative overflow-hidden">
+        <div class="absolute inset-0 pattern-overlay opacity-5"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <div class="inline-block bg-brand-400 text-brand-900 px-6 py-2 rounded-full font-bold text-sm mb-6 promo-badge">
+                    <i class="fas fa-fire mr-2"></i> LIMITED TIME: R89 for 3 Months
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white">Register as a Tutor</h2>
+                <p class="mt-4 text-xl text-gray-400">Fill out the form below and we'll send your details via WhatsApp to complete registration.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                <!-- Progress Bar -->
+                <div class="bg-gray-100 px-8 py-4 border-b border-gray-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-semibold text-gray-600">Step <span id="step-indicator">1</span> of 3</span>
+                        <span class="text-sm font-semibold text-brand-600" id="step-title">Personal Information</span>
+                    </div>
+                    <div class="w-full bg-gray-300 rounded-full h-2">
+                        <div id="progress-bar" class="bg-brand-500 h-2 rounded-full transition-all duration-500" style="width: 33%"></div>
+                    </div>
+                </div>
+
+                <form id="tutor-form" class="p-8" onsubmit="return false;">
+                    <!-- Step 1: Personal Info -->
+                    <div class="form-step active" id="step-1">
+                        <div class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                    <input type="text" id="firstName" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition" placeholder="John">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                    <input type="text" id="lastName" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition" placeholder="Doe">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition" placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number (WhatsApp) *</label>
+                                <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition" placeholder="082 123 4567">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">City *</label>
+                                <select id="city" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition bg-white">
+                                    <option value="">Select your city</option>
+                                    <option value="Johannesburg">Johannesburg</option>
+                                    <option value="Pretoria">Pretoria</option>
+                                    <option value="Cape Town">Cape Town</option>
+                                    <option value="Durban">Durban</option>
+                                    <option value="Other">Other (Specify in notes)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Teaching Details -->
+                    <div class="form-step" id="step-2">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-3">Education Levels You Tutor *</label>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" class="checkbox-custom hidden" value="ECD" name="levels">
+                                        <div class="border-2 border-gray-200 rounded-xl p-4 text-center hover:border-brand-300 transition">
+                                            <i class="fas fa-child text-2xl text-brand-500 mb-2 block check-icon opacity-0 transform scale-50 transition-all"></i>
+                                            <span class="font-medium text-gray-700">ECD</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" class="checkbox-custom hidden" value="Primary School" name="levels">
+                                        <div class="border-2 border-gray-200 rounded-xl p-4 text-center hover:border-brand-300 transition">
+                                            <i class="fas fa-book-reader text-2xl text-brand-500 mb-2 block check-icon opacity-0 transform scale-50 transition-all"></i>
+                                            <span class="font-medium text-gray-700">Primary School</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" class="checkbox-custom hidden" value="Secondary School" name="levels">
+                                        <div class="border-2 border-gray-200 rounded-xl p-4 text-center hover:border-brand-300 transition">
+                                            <i class="fas fa-school text-2xl text-brand-500 mb-2 block check-icon opacity-0 transform scale-50 transition-all"></i>
+                                            <span class="font-medium text-gray-700">Secondary School</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" class="checkbox-custom hidden" value="Tertiary" name="levels">
+                                        <div class="border-2 border-gray-200 rounded-xl p-4 text-center hover:border-brand-300 transition">
+                                            <i class="fas fa-university text-2xl text-brand-500 mb-2 block check-icon opacity-0 transform scale-50 transition-all"></i>
+                                            <span class="font-medium text-gray-700">Tertiary</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Subjects/Fields *</label>
+                                <input type="text" id="subjects" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition" placeholder="e.g. Mathematics, Physics, English, Accounting">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Qualifications *</label>
+                                <textarea id="qualifications" required rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition" placeholder="List your degrees, diplomas, or relevant certifications..."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Years of Experience *</label>
+                                <select id="experience" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition bg-white">
+                                    <option value="">Select experience</option>
+                                    <option value="0-1 years">0-1 years</option>
+                                    <option value="1-3 years">1-3 years</option>
+                                    <option value="3-5 years">3-5 years</option>
+                                    <option value="5+ years">5+ years</option>
+                                    <option value="10+ years">10+ years</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Verification & Submit -->
+                    <div class="form-step" id="step-3">
+                        <div class="space-y-6">
+                            <div class="bg-brand-50 rounded-xl p-6 border border-brand-100">
+                                <h3 class="font-bold text-brand-900 mb-4 flex items-center gap-2">
+                                    <i class="fas fa-clipboard-check"></i> Verification Checklist
+                                </h3>
+                                <div class="space-y-3">
+                                    <label class="flex items-start gap-3 cursor-pointer">
+                                        <input type="checkbox" id="verify-id" class="mt-1 w-5 h-5 text-brand-600 rounded focus:ring-brand-500">
+                                        <span class="text-gray-700 text-sm">I have a valid South African ID or Passport ready for verification.</span>
+                                    </label>
+                                    <label class="flex items-start gap-3 cursor-pointer">
+                                        <input type="checkbox" id="verify-qual" class="mt-1 w-5 h-5 text-brand-600 rounded focus:ring-brand-500">
+                                        <span class="text-gray-700 text-sm">I have copies of my qualifications/certificates ready to upload.</span>
+                                    </label>
+                                    <label class="flex items-start gap-3 cursor-pointer">
+                                        <input type="checkbox" id="verify-check" class="mt-1 w-5 h-5 text-brand-600 rounded focus:ring-brand-500">
+                                        <span class="text-gray-700 text-sm">I consent to a criminal background check as part of the verification process.</span>
+                                    </label>
+                                    <label class="flex items-start gap-3 cursor-pointer">
+                                        <input type="checkbox" id="verify-terms" class="mt-1 w-5 h-5 text-brand-600 rounded focus:ring-brand-500">
+                                        <span class="text-gray-700 text-sm">I agree to the TutorFinder terms of service and tutor code of conduct.</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="bg-yellow-50 rounded-xl p-6 border border-yellow-200">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600">
+                                        <i class="fas fa-gift text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-yellow-900">Promotional Offer</h4>
+                                        <p class="text-yellow-700 text-sm">R89 for 3 months registration</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 text-sm">After submitting, you'll receive a WhatsApp message with payment details to activate your verified tutor profile.</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Additional Notes (Optional)</label>
+                                <textarea id="notes" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition" placeholder="Any specific areas you specialize in, preferred teaching areas, or availability..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="mt-8 flex justify-between pt-6 border-t border-gray-100">
+                        <button type="button" id="prev-btn" onclick="changeStep(-1)" class="hidden px-6 py-3 rounded-xl border-2 border-gray-300 text-gray-600 font-semibold hover:bg-gray-50 transition">
+                            <i class="fas fa-arrow-left mr-2"></i> Back
+                        </button>
+                        <div class="flex-grow"></div>
+                        <button type="button" id="next-btn" onclick="changeStep(1)" class="px-8 py-3 rounded-xl bg-brand-500 text-white font-semibold hover:bg-brand-600 transition shadow-lg hover:shadow-brand-500/30">
+                            Next Step <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                        <button type="button" id="submit-btn" onclick="submitForm()" class="hidden px-8 py-3 rounded-xl bg-green-600 text-white font-semibold hover:bg-green-700 transition shadow-lg hover:shadow-green-500/30">
+                            <i class="fab fa-whatsapp mr-2"></i> Send via WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="mt-8 text-center">
+                <p class="text-gray-400 text-sm">
+                    <i class="fas fa-lock mr-1"></i> Your information is secure and will only be used for tutor verification purposes.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-gray-900">Frequently Asked Questions</h2>
+            </div>
+            <div class="space-y-4">
+                <details class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                        <span class="font-semibold text-gray-900">What does the R89 for 3 months include?</span>
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-600"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600">
+                        The R89 promotional fee covers your full verification process, profile creation, and 3 months of premium listing on TutorFinder. After 3 months, a standard monthly fee applies, or you can choose to renew annually at a discount.
+                    </div>
+                </details>
+                <details class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                        <span class="font-semibold text-gray-900">How long does verification take?</span>
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-600"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600">
+                        Verification typically takes 3-5 business days once all documents are submitted. We review your qualifications, conduct the background check, and then activate your verified badge.
+                    </div>
+                </details>
+                <details class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                        <span class="font-semibold text-gray-900">Can I tutor online or only in-person?</span>
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-600"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600">
+                        Both! You can specify your preference in your profile. Many tutors offer hybrid options — online for convenience and in-person for hands-on subjects. You set your own availability.
+                    </div>
+                </details>
+                <details class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+                        <span class="font-semibold text-gray-900">What subjects are in highest demand?</span>
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-600"></i></span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-600">
+                        Currently, Mathematics, Physical Sciences, Accounting, and English are our most requested subjects at secondary and tertiary levels. For ECD and primary, general literacy and numeracy support is highly sought after.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-white">TutorFinder</span>
+                    </div>
+                    <p class="text-gray-400 max-w-sm">Connecting verified tutors with students across South Africa. From ECD to tertiary, we make quality education accessible.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#why-join" class="hover:text-brand-400 transition">Why Join</a></li>
+                        <li><a href="#cities" class="hover:text-brand-400 transition">Target Cities</a></li>
+                        <li><a href="#verification" class="hover:text-brand-400 transition">Verification</a></li>
+                        <li><a href="#register" class="hover:text-brand-400 transition">Register</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li><i class="fab fa-whatsapp mr-2 text-green-500"></i> WhatsApp Support</li>
+                        <li><i class="fas fa-map-marker-alt mr-2 text-red-500"></i> South Africa</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm"> 2026 TutorFinder. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="hover:text-white transition"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function updateStepUI() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('step-indicator').textContent = currentStep;
+
+            const titles = ['Personal Information', 'Teaching Details', 'Verification & Submit'];
+            document.getElementById('step-title').textContent = titles[currentStep - 1];
+
+            document.querySelectorAll('.form-step').forEach((step, index) => {
+                step.classList.remove('active');
+                if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                }
+            });
+
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (currentStep === 1) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            if (currentStep === totalSteps) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        function changeStep(direction) {
+            if (currentStep === 1 && direction === 1) {
+                const required = ['firstName', 'lastName', 'email', 'phone', 'city'];
+                for (let id of required) {
+                    const el = document.getElementById(id);
+                    if (!el.value.trim()) {
+                        el.focus();
+                        el.classList.add('ring-2', 'ring-red-500');
+                        setTimeout(() => el.classList.remove('ring-2', 'ring-red-500'), 2000);
+                        return;
+                    }
+                }
+            }
+
+            if (currentStep === 2 && direction === 1) {
+                const levels = document.querySelectorAll('input[name="levels"]:checked');
+                if (levels.length === 0) {
+                    alert('Please select at least one education level you tutor.');
+                    return;
+                }
+                if (!document.getElementById('subjects').value.trim()) {
+                    document.getElementById('subjects').focus();
+                    return;
+                }
+                if (!document.getElementById('qualifications').value.trim()) {
+                    document.getElementById('qualifications').focus();
+                    return;
+                }
+                if (!document.getElementById('experience').value) {
+                    document.getElementById('experience').focus();
+                    return;
+                }
+            }
+
+            currentStep += direction;
+            if (currentStep < 1) currentStep = 1;
+            if (currentStep > totalSteps) currentStep = totalSteps;
+            updateStepUI();
+        }
+
+        function submitForm() {
+            const checks = ['verify-id', 'verify-qual', 'verify-check', 'verify-terms'];
+            for (let id of checks) {
+                if (!document.getElementById(id).checked) {
+                    alert('Please complete all verification checklist items before submitting.');
+                    return;
+                }
+            }
+
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const city = document.getElementById('city').value;
+            const subjects = document.getElementById('subjects').value;
+            const qualifications = document.getElementById('qualifications').value;
+            const experience = document.getElementById('experience').value;
+            const notes = document.getElementById('notes').value;
+            
+            const levels = Array.from(document.querySelectorAll('input[name="levels"]:checked')).map(cb => cb.value).join(', ');
+
+            const message = `*New Tutor Registration - TutorFinder*%0A%0A` +
+                `*Personal Details:*%0A` +
+                `Name: ${firstName} ${lastName}%0A` +
+                `Email: ${email}%0A` +
+                `Phone: ${phone}%0A` +
+                `City: ${city}%0A%0A` +
+                `*Teaching Details:*%0A` +
+                `Levels: ${levels}%0A` +
+                `Subjects: ${subjects}%0A` +
+                `Experience: ${experience}%0A` +
+                `Qualifications: ${qualifications}%0A%0A` +
+                `*Additional Notes:*%0A${notes || 'None'}%0A%0A` +
+                `*Verification:* All checks confirmed. Ready for R89/3months promo.`;
+
+            const whatsappUrl = `https://wa.me/27812797778?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
